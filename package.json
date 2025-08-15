@@ -46,6 +46,8 @@
     "lib/",
     "extensions/",
     "install.js",
-    "README.md"
+    "index.js",
+    "README.md",
+    ".claude/"
   ]
 }

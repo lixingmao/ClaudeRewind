@@ -20,10 +20,13 @@ A lightweight session backup management tool for Claude Code using hardlinks for
    npm install
    ```
 
-2. **Install Claude Rewind hooks**:
+2. **Install Claude Rewind**:
    ```bash
    node install.js
    ```
+   The installation wizard will guide you through:
+   - **User Level**: Install for all Claude Code projects (recommended)
+   - **Project Level**: Install only for current project
 
 3. **Test backup functionality**:
    ```bash
@@ -34,6 +37,55 @@ A lightweight session backup management tool for Claude Code using hardlinks for
    ```bash
    node index.js list
    ```
+
+## Installation Options
+
+### User-Level Installation (Recommended)
+
+Install Claude Rewind globally for all your Claude Code projects:
+
+```bash
+node install.js
+# Choose option 1: User Level
+```
+
+**Benefits:**
+- Works across all your projects automatically
+- Session-start hook initializes new projects
+- Consistent backup behavior everywhere
+- Single configuration to maintain
+
+**Configuration Location:** `~/.claude/config.json`
+
+### Project-Level Installation
+
+Install Claude Rewind for the current project only:
+
+```bash
+node install.js
+# Choose option 2: Project Level
+```
+
+**Benefits:**
+- Project-specific configuration
+- No global system changes
+- Easy to share with team (commit `.claude/` directory)
+- Isolated from other projects
+
+**Configuration Location:** `./.claude/config.json`
+
+### Uninstallation
+
+To remove Claude Rewind:
+
+```bash
+node install.js --uninstall
+```
+
+Choose what to remove:
+- User-level configuration
+- Project-level configuration  
+- Backup sessions (optional)
 
 ## How It Works
 
@@ -74,15 +126,54 @@ Claude Rewind automatically ignores:
 
 ## Integration with Claude Code
 
-After installation, the session-end hook is automatically configured in `.claude/config.json`:
+Claude Rewind integrates seamlessly with Claude Code through hooks and MCP servers. After installation, hooks are automatically configured in `.claude/config.json`:
 
 ```json
 {
   "hooks": {
+    "session-start": "/path/to/claude-rewind/hooks/session-start.js",
     "session-end": "/path/to/claude-rewind/hooks/session-end.js"
+  },
+  "mcpServers": {
+    "claude-rewind": {
+      "command": "node",
+      "args": ["/path/to/claude-rewind/mcp/server.js"]
+    }
   }
 }
 ```
+
+### Session Hooks
+
+#### Session-Start Hook
+Automatically runs when a Claude Code session begins:
+- **Project Initialization**: Sets up `.claude-sessions/` directory
+- **Gitignore Management**: Adds backup exclusions to `.gitignore`
+- **Configuration Check**: Ensures project is properly configured
+- **Silent Operation**: Never interrupts session startup
+
+#### Session-End Hook  
+Automatically runs when a Claude Code session ends:
+- **Automatic Backup**: Creates a snapshot of current project state
+- **Git Integration**: Captures branch, commit, and dirty status
+- **Performance Optimized**: Uses hardlinks for zero-disk-overhead
+- **Error Resilience**: Continues even if some files fail to backup
+
+### Project Initialization
+
+When you start a Claude Code session in a new project, the session-start hook automatically:
+
+1. **Creates `.claude-sessions/` directory** with `.gitkeep`
+2. **Updates `.gitignore`** (for Git projects) with:
+   ```gitignore
+   # Claude Rewind session backups
+   .claude-sessions/
+   !.claude-sessions/.gitkeep
+   ```
+3. **Detects project type** and applies appropriate ignore rules
+4. **Creates project configuration** if needed
+
+This ensures every project is ready for backup without manual setup.
 
 ## Slash Commands
 

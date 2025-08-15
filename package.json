@@ -1,0 +1,51 @@
+{
+  "name": "claude-rewind",
+  "version": "1.0.0",
+  "description": "Lightweight session backup management tool for Claude Code using hardlinks",
+  "main": "index.js",
+  "bin": {
+    "claude-rewind": "./install.js"
+  },
+  "scripts": {
+    "test": "jest",
+    "test:large": "jest --testPathPattern=large",
+    "test:permissions": "jest --testPathPattern=permissions",
+    "test:cross-platform": "jest --testPathPattern=cross-platform",
+    "build": "echo 'No build needed'",
+    "lint": "eslint .",
+    "install-hooks": "node install.js",
+    "mcp": "node mcp/server.js"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "backup",
+    "session",
+    "hardlink",
+    "rewind",
+    "mcp"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "minimist": "^1.2.8",
+    "@modelcontextprotocol/sdk": "^0.5.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "eslint": "^8.57.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "files": [
+    "core/",
+    "hooks/",
+    "mcp/",
+    "commands/",
+    "lib/",
+    "extensions/",
+    "install.js",
+    "README.md"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "hooks": {
+    "session-end": "/Users/lixingmao/Documents/Developer/WebSpace/ClaudeRewind/hooks/session-end.js"
+  }
+}

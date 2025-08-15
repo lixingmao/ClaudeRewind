@@ -1,5 +1,9 @@
 # Claude Rewind
 
+[![npm version](https://badge.fury.io/js/claude-rewind.svg)](https://badge.fury.io/js/claude-rewind)
+[![npm downloads](https://img.shields.io/npm/dm/claude-rewind.svg)](https://www.npmjs.com/package/claude-rewind)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 A lightweight session backup management tool for Claude Code using hardlinks for zero-disk-overhead backups.
 
 ## Features
@@ -15,41 +19,64 @@ A lightweight session backup management tool for Claude Code using hardlinks for
 
 ## Quick Start
 
-1. **Install dependencies**:
+### 🚀 NPM Installation (Recommended)
+
+**Global Installation:**
+```bash
+npm install -g claude-rewind
+claude-rewind-install
+```
+
+**One-time Usage with NPX:**
+```bash
+npx claude-rewind-quick     # Smart auto-setup
+npx claude-rewind backup    # Create backup
+npx claude-rewind list      # List sessions
+```
+
+**Project-specific Installation:**
+```bash
+npm install claude-rewind
+npx claude-rewind-install
+```
+
+### 📁 Local Development Setup
+
+1. **Clone and install dependencies**:
    ```bash
+   git clone <repository-url>
+   cd claude-rewind
    npm install
    ```
 
-2. **Install Claude Rewind**:
+2. **Run installation wizard**:
    ```bash
    node install.js
    ```
-   The installation wizard will guide you through:
-   - **User Level**: Install for all Claude Code projects (recommended)
-   - **Project Level**: Install only for current project
 
-3. **Test backup functionality**:
+3. **Test functionality**:
    ```bash
    node index.js backup
-   ```
-
-4. **List all sessions**:
-   ```bash
    node index.js list
    ```
 
 ## Installation Options
 
-### User-Level Installation (Recommended)
+### 🌐 Global Installation (Recommended)
 
 Install Claude Rewind globally for all your Claude Code projects:
 
 ```bash
-node install.js
+# Install globally via NPM
+npm install -g claude-rewind
+
+# Run setup wizard
+claude-rewind-install
 # Choose option 1: User Level
 ```
 
 **Benefits:**
+- Available everywhere with simple commands
 - Works across all your projects automatically
 - Session-start hook initializes new projects
 - Consistent backup behavior everywhere
@@ -57,12 +84,16 @@ node install.js
 
 **Configuration Location:** `~/.claude/config.json`
 
-### Project-Level Installation
+### 📁 Project-Level Installation
 
 Install Claude Rewind for the current project only:
 
 ```bash
-node install.js
+# Install locally
+npm install claude-rewind
+
+# Run setup wizard
+npx claude-rewind-install
 # Choose option 2: Project Level
 ```
 
@@ -71,21 +102,58 @@ node install.js
 - No global system changes
 - Easy to share with team (commit `.claude/` directory)
 - Isolated from other projects
+- Version pinning per project
 
 **Configuration Location:** `./.claude/config.json`
 
-### Uninstallation
+### ⚡ NPX Quick Setup
 
-To remove Claude Rewind:
+For immediate usage without installation:
 
 ```bash
-node install.js --uninstall
+# Smart auto-setup (detects best installation method)
+npx claude-rewind-quick
+
+# Direct usage
+npx claude-rewind backup    # Create backup
+npx claude-rewind list      # List sessions
+npx claude-rewind status    # Check status
+
+# Full installation wizard
+npx claude-rewind-install
 ```
 
-Choose what to remove:
-- User-level configuration
-- Project-level configuration  
-- Backup sessions (optional)
+**Benefits:**
+- No permanent installation required
+- Perfect for trying out or one-time usage
+- Automatically detects optimal configuration
+- Always uses latest version
+
+### 🗑️ Uninstallation
+
+**Global removal:**
+```bash
+npm uninstall -g claude-rewind
+claude-rewind-install --uninstall  # If still available
+```
+
+**Project removal:**
+```bash
+npm uninstall claude-rewind
+npx claude-rewind-install --uninstall
+```
+
+**Manual cleanup:**
+```bash
+# Remove user-level config
+rm -rf ~/.claude/config.json
+
+# Remove project-level config
+rm -rf ./.claude/
+
+# Remove backup sessions (optional)
+rm -rf ./.claude-sessions/
+```
 
 ## How It Works
 
@@ -263,52 +331,134 @@ await callTool('rewind_natural', {
 
 ## CLI Commands
 
+### 📦 After Global Installation
+
 ```bash
-# Create a backup manually
-node index.js backup
+# Backup operations
+claude-rewind backup                              # Create backup
+claude-rewind list [count]                        # List sessions  
+claude-rewind restore <session_id>                # Restore session
+claude-rewind info <session_id>                   # Session details
+claude-rewind delete <session_id>                 # Delete session
+claude-rewind status                              # System status
 
-# List all backup sessions
-node index.js list
+# Installation and setup
+claude-rewind-install                             # Installation wizard
+claude-rewind-quick                               # Quick auto-setup
+```
 
-# Restore to latest backup
-node index.js restore last
+### ⚡ NPX Commands (No Installation Required)
 
-# Restore to specific session
-node index.js restore 2025-08-15_14-30-45_a8b9
+```bash
+# Direct usage
+npx claude-rewind backup                          # Create backup
+npx claude-rewind list                            # List sessions
+npx claude-rewind restore last                    # Restore latest
+npx claude-rewind status                          # Check status
 
-# Get session info
-node index.js info last
+# Setup commands
+npx claude-rewind-install                         # Full setup wizard
+npx claude-rewind-quick                           # Smart auto-setup
+```
 
-# Delete a session
-node index.js delete 2025-08-15_14-30-45_a8b9
+### 🛠️ Development Commands (Local)
 
-# Show status
-node index.js status
+```bash
+# Development/local usage
+node index.js backup                              # Create backup
+node index.js list [count]                        # List sessions
+node index.js restore <session_id>                # Restore session
+node index.js info <session_id>                   # Session details
+node index.js delete <session_id>                 # Delete session
+node index.js status                              # System status
 
-# Install hooks
-node index.js install
+# Local installation
+node install.js                                   # Installation wizard
+node install.js --uninstall                       # Uninstall
 
-# Start MCP server
-npm run mcp
+# Development tools
+npm run mcp                                        # Start MCP server
+npm test                                           # Run tests
+npm run lint                                       # Lint code
 ```
 
 ## Programmatic Usage
 
-```javascript
-const { BackupEngine } = require('claude-rewind');
+Claude Rewind can be integrated into your Node.js applications:
 
-const engine = new BackupEngine();
+```javascript
+const { BackupEngine, RestoreEngine } = require('claude-rewind');
+
+// Initialize engines
+const backupEngine = new BackupEngine();
+const restoreEngine = new RestoreEngine();
 
 // Create a backup
+const backupResult = await backupEngine.createBackup();
+if (backupResult.success) {
+    console.log(`✅ Backup created: ${backupResult.sessionId}`);
+    console.log(`Files: ${backupResult.metadata.stats.linkedFiles}`);
+}
+
+// List all sessions
+const sessions = await restoreEngine.listSessions(10);
+console.log(`Found ${sessions.length} recent sessions`);
+
+// Get detailed session information
+const sessionInfo = await restoreEngine.getSessionInfo('last');
+console.log(`Latest session: ${sessionInfo.sessionId}`);
+console.log(`Git: ${sessionInfo.git?.branch}@${sessionInfo.git?.commit}`);
+
+// Restore to a previous session
+const restoreResult = await restoreEngine.restoreSession('last');
+if (restoreResult.success) {
+    console.log(`✅ Restored ${restoreResult.restoreResult.restored} files`);
+} else if (restoreResult.needsConfirmation) {
+    console.log(`⚠️ Conflicts detected: ${restoreResult.conflicts.length}`);
+    // Handle conflicts...
+}
+
+// Get system status
+const status = await restoreEngine.getStatus();
+console.log(`System: ${status.isInstalled ? 'Ready' : 'Not configured'}`);
+console.log(`Sessions: ${status.sessionCount}`);
+```
+
+### Integration Examples
+
+**CI/CD Pipeline:**
+```javascript
+// Automatic backup before deployment
+const { BackupEngine } = require('claude-rewind');
+
+async function preDeployBackup() {
+    const engine = new BackupEngine();
+    const result = await engine.createBackup();
+    
+    if (result.success) {
+        process.env.BACKUP_SESSION_ID = result.sessionId;
+        console.log(`Pre-deploy backup: ${result.sessionId}`);
+    }
+}
+```
+
+**Development Workflow:**
+```javascript
+// Custom backup with metadata
+const engine = new BackupEngine();
+
+// Add custom metadata collector
+engine.registerMetadataCollector({
+    async collect(metadata) {
+        return {
+            buildVersion: process.env.BUILD_VERSION,
+            environment: process.env.NODE_ENV,
+            customTag: 'important-milestone'
+        };
+    }
+});
+
 const result = await engine.createBackup();
-console.log(`Backup created: ${result.sessionId}`);
-
-// List sessions
-const sessions = await engine.listSessions();
-console.log(`Found ${sessions.length} sessions`);
-
-// Get session metadata
-const metadata = await engine.getSessionMetadata('2025-08-15_14-30-45_a8b9');
 ```
 
 ## Configuration

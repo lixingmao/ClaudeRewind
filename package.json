@@ -1,10 +1,12 @@
 {
   "name": "claude-rewind",
   "version": "1.0.0",
-  "description": "Lightweight session backup management tool for Claude Code using hardlinks",
+  "description": "Lightweight session backup management tool for Claude Code using hardlinks for zero-disk-overhead backups",
   "main": "index.js",
   "bin": {
-    "claude-rewind": "./install.js"
+    "claude-rewind": "./index.js",
+    "claude-rewind-install": "./install.js",
+    "claude-rewind-quick": "./bin/quick-install.js"
   },
   "scripts": {
     "test": "jest",
@@ -13,8 +15,10 @@
     "test:cross-platform": "jest --testPathPattern=cross-platform",
     "build": "echo 'No build needed'",
     "lint": "eslint .",
-    "install-hooks": "node install.js",
-    "mcp": "node mcp/server.js"
+    "install": "node install.js",
+    "postinstall": "echo '\\n🎉 Claude Rewind installed! Run: claude-rewind-install\\n'",
+    "mcp": "node mcp/server.js",
+    "prepublishOnly": "npm test && npm run lint"
   },
   "keywords": [
     "claude",
@@ -23,9 +27,22 @@
     "session",
     "hardlink",
     "rewind",
-    "mcp"
+    "mcp",
+    "git",
+    "version-control",
+    "restore",
+    "snapshot",
+    "ai-tools"
   ],
-  "author": "",
+  "author": "Claude Code Assistant",
+  "homepage": "https://github.com/anthropics/claude-rewind",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/anthropics/claude-rewind.git"
+  },
+  "bugs": {
+    "url": "https://github.com/anthropics/claude-rewind/issues"
+  },
   "license": "MIT",
   "dependencies": {
     "minimist": "^1.2.8",
@@ -45,6 +62,8 @@
     "commands/",
     "lib/",
     "extensions/",
+    "bin/",
+    "scripts/",
     "install.js",
     "index.js",
     "README.md",

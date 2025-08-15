@@ -1,0 +1,78 @@
+# Test directories and files
+test/
+tests/
+__tests__/
+*.test.js
+*.spec.js
+
+# Development files
+.env
+.env.*
+*.log
+logs/
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Git files
+.git/
+.gitignore
+
+# Development dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Claude Rewind session data (shouldn't be in package)
+.claude-sessions/
+
+# Development/build artifacts
+coverage/
+.nyc_output/
+dist/
+build/
+target/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Documentation source (keep README.md)
+docs/
+*.md
+!README.md
+
+# Package lock files (let users manage their own)
+package-lock.json
+yarn.lock
+
+# Local test projects
+test-projects/
+examples/local/
+
+# CI/CD files
+.github/
+.travis.yml
+.circleci/
+
+# Editor config files that aren't needed in package
+.editorconfig
+.eslintrc*
+.prettierrc*
+jest.config.js
